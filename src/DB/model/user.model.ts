@@ -2,8 +2,6 @@ import { generateHash } from './../../common/utils/security/hash.security';
 import { Document, model, models, Schema, Types } from "mongoose";
 import { IUser } from "../../common/interfaces";
 import { GenderEnum,RoleEnum,ProviderEnum } from "../../common/enums";
-import emailService from '../../common/utils/email/email.service';
-import { EmailTypeEnum } from '../../common/enums/email.enums';
 
 
 
@@ -54,22 +52,6 @@ this.password=await generateHash({ plainText: this.password })
 }
    
 })
-userSchema.post("save", async function(this:  Document & IUser & { wasNew: boolean }){
-
-
-try{
-     if(this.wasNew){
-         await emailService.sendEmailOTP({
-            email: this.email,
-            emailType: EmailTypeEnum.confirmEmail,
-            subject: "Verify Your Email"
-        })
-     }
-}catch(error){
-    console.error("Error occurred while saving user:", error);
-}
-})
-
 userSchema.virtual("username").set(function(value:string){
     const [firstName, lastName] = value.split(' ')|| []
     this.firstName=firstName as string;

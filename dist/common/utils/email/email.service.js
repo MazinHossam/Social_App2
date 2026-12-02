@@ -9,7 +9,7 @@ const redise_service_1 = __importDefault(require("../../service/redise.service")
 const opt_1 = require("../opt");
 const security_1 = require("../security");
 const Temblete_email_1 = require("../Temblete.email");
-const email_send_1 = require("./email.send");
+const email_resend_1 = require("./email.resend");
 class EmailService {
     _redisMethod = redise_service_1.default;
     constructor() { }
@@ -35,7 +35,7 @@ class EmailService {
             throw new exceptions_1.BadRequestException(`you can request a new OTP after 10m seconds`);
         }
         const codeOTP = (0, opt_1.generateOTP)();
-        await (0, email_send_1.SendEmail)({
+        await (0, email_resend_1.sendResendEmail)({
             to: email,
             html: (0, Temblete_email_1.TambleteEmail)(codeOTP),
             subject

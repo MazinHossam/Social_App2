@@ -62,9 +62,7 @@ class AuthService {
         const user = await this._userRepository.createOne({
             data: {
                 ...data,
-                password: await (0, security_1.generateHash)({
-                    plainText: data.password
-                }),
+                password: data.password,
                 confirmEmail: false
             }
         });

@@ -5,7 +5,7 @@ import rediseService from "../../service/redise.service"
 import { generateOTP } from "../opt"
 import { generateHash } from "../security"
 import { TambleteEmail } from "../Temblete.email"
-import { SendEmail } from "./email.send"
+import { sendResendEmail } from "./email.resend"
 
 
 class EmailService {
@@ -37,7 +37,7 @@ class EmailService {
 
     const codeOTP = generateOTP()
 
-    await SendEmail({
+    await sendResendEmail({
         to: email,
         html: TambleteEmail(codeOTP),
         subject

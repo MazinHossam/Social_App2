@@ -81,9 +81,9 @@ class AuthService {
         const user = await this._userRepository.createOne({
             data: {
                 ...data,
-                password: await generateHash({
-                    plainText: data.password
-                }),
+                // The User model hashes a modified password before saving.
+                // Passing the plain password here prevents hashing it twice.
+                password: data.password,
                 confirmEmail: false
             }
         });
@@ -353,4 +353,3 @@ class AuthService {
 }
 
 export default new AuthService();
-
